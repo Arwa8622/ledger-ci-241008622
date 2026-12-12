@@ -3,7 +3,7 @@ set -euo pipefail
 
 MAINTAINER_ID="241008622"
 HIGH_VALUE_LIMIT=600
-CARD_NUMBER="FAKE_TEST_VALUE"
+
 OUTPUT_FILE="ledger_report.md"
 
 total_transactions=0

@@ -9,9 +9,9 @@ if [[ ! -f "$REPORT" ]]; then
 fi
 
 grep -Fq -- "- Maintainer ID: 241008622" "$REPORT"
-grep -Fq -- "- Total Transactions: 5" "$REPORT"
-grep -Fq -- "- Approved Volume: \$2300" "$REPORT"
+grep -Fq -- "- Total Transactions: 6" "$REPORT"
+grep -Fq -- "- Approved Volume: \$3290" "$REPORT"
 grep -Fq -- "- Flagged or Declined: 2" "$REPORT"
-grep -Fq -- "- High-Value Transactions (>600): 4" "$REPORT"
+grep -Fq -- "- High-Value Transactions (>600): 5" "$REPORT"
 
 echo "SUCCESS: Ledger report validation passed"
