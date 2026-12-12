@@ -2,13 +2,49 @@ name: Ledger CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
     branches: [main]
 
 jobs:
   ledger-ci-gate:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Initial CI check
-        run: echo "Ledger CI gate is working"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install required tools
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Bash syntax check
+        run: bash -n scripts/*.sh
+
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh
+
+      - name: Secret scan
+        run: |
+          if grep -RniE 'CARD_NUMBER|SECRET_KEY|API_KEY' scripts/; then
+            echo "Potential secret detected!"
+            exit 1
+          fi
+
+      - name: Generate ledger report
+        run: |
+          mkdir -p batches-backup
+          cp batches/*.csv batches-backup/
+          cp tests/sample_batches/sample.csv batches/batch1.csv
+          rm -f batches/batch2.csv
+          ./scripts/generate_ledger.sh
+
+      - name: Validate ledger report
+        run: |
+          ./scripts/check_ledger.sh
+          diff -u tests/expected_output.txt ledger_report.md
+
+      - name: Upload ledger report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-audit-report
+          path: ledger_report.md

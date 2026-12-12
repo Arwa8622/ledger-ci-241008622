@@ -1,0 +1,3 @@
+transaction_id,category,status,amount
+TX2001,travel,APPROVED,1100
+TX2002,travel,DECLINED,880

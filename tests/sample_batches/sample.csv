@@ -1,0 +1,6 @@
+transaction_id,category,status,amount
+TX1001,electronics,APPROVED,420
+TX1002,food,APPROVED,780
+TX1003,electronics,DECLINED,620
+TX2001,travel,APPROVED,1100
+TX2002,travel,DECLINED,880
